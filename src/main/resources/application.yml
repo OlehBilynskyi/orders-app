@@ -1,0 +1,24 @@
+# Налаштування підключення до бази даних
+spring:
+  datasource:
+    # URL підключення до MySQL, ${DB_NAME} підтягується з .env або системних змінних
+    url: jdbc:mysql://localhost:3306/${DB_NAME}?useSSL=false&serverTimezone=UTC
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    # Драйвер для роботи з MySQL
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      # Hibernate автоматично оновлює схему таблиць (створює/оновлює)
+      ddl-auto: update
+    # Виводити SQL-запити у консоль
+    show-sql: true
+    properties:
+      hibernate:
+        # Форматувати SQL-запити для зручного читання
+        format_sql: true
+
+# Порт, на якому працюватиме Spring Boot сервер
+server:
+  port: 8080

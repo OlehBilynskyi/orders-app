@@ -1,0 +1,37 @@
+1.Перевіряємо PingController
+
+URL: http://localhost:8080/ping
+
+Метод: GET
+
+Має повертати: "OK"
+
+2.Перевіряємо OrderController
+
+  Отримати всі замовлення:
+
+  URL: GET http://localhost:8080/orders
+
+  Має повертати порожній масив, якщо замовлень ще немає.
+
+3.Додати нове замовлення:
+
+    URL: POST http://localhost:8080/orders
+
+    JSON:
+
+    {
+      "totalCost": 150.0,
+      "products": [
+        {"id": 1, "name": "Coffee", "price": 50.0},
+        {"id": 2, "name": "Tea", "price": 100.0}
+      ]
+    }
+
+4.Отримати конкретне замовлення:
+
+    URL: GET http://localhost:8080/orders/1
+
+5.Видалити замовлення:
+
+     URL: DELETE http://localhost:8080/orders/{id}
